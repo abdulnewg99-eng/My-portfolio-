@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abduljebar Usman | Frontend Developer</title>
+  <meta name="description" content="Portfolio of Abduljebar Usman — Frontend Developer & UI/UX Enthusiast.">
+  <!-- Preconnect and font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background elements (night sky + floating shapes) -->
+  <div id="night-sky" class="night-sky hidden" aria-hidden="true">
+    <div class="moon"></div>
+    <canvas id="stars-canvas" width="1920" height="1080"></canvas>
+    <div id="shooting-stars"></div>
+  </div>
+  <div class="floating-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Main content -->
+  <div id="app" class="main-wrapper">
+    <!-- Navigation -->
+    <header class="navbar glass">
+      <div class="container nav-container">
+        <a href="#home" class="logo" id="nav-logo">Abduljebar</a>
+        <nav>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle night mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="menu-toggle" class="menu-toggle" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="greeting">Hello, I'm</p>
+          <h1 class="hero-name" id="hero-name">Abduljebar Usman</h1>
+          <div class="typing-wrapper">
+            <span class="typed-text" id="typed-text"></span>
+            <span class="cursor">|</span>
+          </div>
+          <p class="hero-intro" id="hero-intro">I build beautiful, responsive, and interactive digital experiences.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+          <div class="hero-socials" id="hero-socials">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="image-frame">
+            <img src="20260106_195549~3.jpg" alt="Profile of Abduljebar Usman" id="profile-image" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder')">
+            <div class="placeholder-text" id="profile-placeholder">AJ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="images/about.jpg" alt="About Abduljebar" id="about-image" onerror="this.style.display='none'; this.parentElement.classList.add('placeholder')">
+            <div class="placeholder-text" id="about-placeholder">AJ</div>
+          </div>
+          <div class="about-content">
+            <p class="about-text" id="about-text">I am a passionate developer who enjoys transforming creative ideas into modern digital experiences.</p>
+            <p class="about-text" id="about-background">Based in Ethiopia, I focus on building accessible and performant web applications with a strong emphasis on clean code and user experience.</p>
+            <div class="about-details">
+              <p><strong>Education:</strong> <span id="education-text">Self-taught & ongoing learning</span></p>
+              <p><strong>Interests:</strong> <span id="interests-text">Frontend, UI/UX, Open Source</span></p>
+              <p><strong>Goals:</strong> <span id="goals-text">Become a full-stack developer & contribute to impactful projects</span></p>
+            </div>
+            <a href="#" class="btn btn-primary" id="download-cv"><i class="fas fa-download"></i> Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid" id="skills-grid">
+          <!-- Dynamically populated from config -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid" id="services-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid" id="projects-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education/Experience Section -->
+    <section id="education" class="education section">
+      <div class="container">
+        <h2 class="section-title">Education & Experience</h2>
+        <div class="timeline" id="timeline">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> <span id="contact-email">alex@example.com</span></p>
+            <p><i class="fas fa-phone"></i> <span id="contact-phone">+251 900 000 000</span></p>
+            <p><i class="fas fa-map-marker-alt"></i> <span id="contact-location">Ethiopia</span></p>
+            <div class="contact-socials" id="contact-socials"></div>
+          </div>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subject" name="subject" placeholder="Subject" required>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" rows="5" placeholder="Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="form-feedback" class="form-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+      <div class="container footer-container">
+        <div class="footer-brand">
+          <h3 id="footer-logo">Abduljebar</h3>
+          <p id="footer-text">Designed and developed with passion by Abduljebar Usman.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-socials" id="footer-socials"></div>
+      </div>
+      <div class="footer-bottom">
+        <p id="copyright-text">© 2025 Abduljebar Usman. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
